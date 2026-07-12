@@ -299,8 +299,8 @@ namespace WhiteBit.Net.Clients.V4Api
                 { "market", symbol }
             };
 
-            parameters.Add("startDate", startTime);
-            parameters.Add("endDate", endTime);
+            parameters.Add("startDate", startTime.HasValue ? new DateTimeOffset(startTime.Value).ToUnixTimeSeconds() : null);
+            parameters.Add("endDate", endTime.HasValue ? new DateTimeOffset(endTime.Value).ToUnixTimeSeconds() : null);
             parameters.Add("limit", limit);
             parameters.Add("offset", offset);
             var request = _definitions.GetOrCreate(HttpMethod.Post, 
